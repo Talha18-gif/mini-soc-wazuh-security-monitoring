@@ -1,0 +1,16 @@
+<!--
+Example custom Wazuh rule for Windows failed logon events.
+IMPORTANT:
+1. Validate the event field paths against a real alert JSON from your Wazuh version.
+2. Test in an authorized lab only.
+3. This first rule detects a single failed logon (Windows Event ID 4625).
+4. The threshold rule is intentionally not included because reliable grouping depends on
+   the source/account fields actually present in your endpoint event.
+-->
+<group name="local,windows,authentication,">
+  <rule id="100100" level="5">
+    <field name="win.system.eventID">^4625$</field>
+    <description>Windows failed logon event detected (Event ID 4625).</description>
+    <group>authentication_failed,</group>
+  </rule>
+</group>
